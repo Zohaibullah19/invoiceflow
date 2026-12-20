@@ -1,0 +1,11 @@
+invoice_no,client_name,client_email,client_address,date,due_date,item,quantity,unit_price
+INV-1001,Bright Bakery,orders@brightbakery.example,"12 Baker Street, London",2026-12-01,2026-12-15,Website redesign,1,650.00
+INV-1001,Bright Bakery,orders@brightbakery.example,"12 Baker Street, London",2026-12-01,2026-12-15,Monthly hosting,3,15.00
+INV-1001,Bright Bakery,orders@brightbakery.example,"12 Baker Street, London",2026-12-01,2026-12-15,SEO setup,1,120.00
+INV-1002,Nova Fitness,billing@novafitness.example,"88 Main Ave, Toronto",2026-12-02,,Mobile app (Flutter) - milestone 1,1,900.00
+INV-1002,Nova Fitness,billing@novafitness.example,"88 Main Ave, Toronto",2026-12-02,,Push notification setup,1,150.00
+INV-1003,Green Leaf Cafe,hello@greenleaf.example,"5 Garden Road, Dubai",2026-12-03,2026-12-17,Online menu & ordering page,1,400.00
+INV-1003,Green Leaf Cafe,hello@greenleaf.example,"5 Garden Road, Dubai",2026-12-03,2026-12-17,Product photos editing,25,4.00
+INV-1004,Atlas Logistics,,"Industrial Area, Karachi",2026-12-04,2026-12-18,Inventory dashboard (Django),1,1200.00
+INV-1004,Atlas Logistics,,"Industrial Area, Karachi",2026-12-04,2026-12-18,Staff training session (hours),4,35.00
+INV-1005,Pixel Studio,team@pixelstudio.example,"221 Market St, San Francisco",2026-12-05,2026-12-19,Bug fixing & maintenance (hours),10,25.00
