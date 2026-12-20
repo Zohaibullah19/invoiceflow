@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Invoices ready · InvoiceFlow{% endblock %}
+{% block content %}
+<section class="hero" style="padding:14px 0 26px">
+  <h1 style="font-size:2rem"><span class="hl">Done!</span> Your invoices are ready</h1>
+</section>
+<section class="card">
+  <div class="result-head">
+    <h1><span class="check">✓</span>{{ summary|length }} invoice{{ 's' if summary|length != 1 }} ready</h1>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('download_zip', job_id=job_id) }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+        Download all (ZIP)</a>
+      {% if email_enabled %}
+      <form action="{{ url_for('send', job_id=job_id) }}" method="post">
+        <button class="btn ghost" type="submit">Email to clients</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if sent %}
+  <div class="alert success">
+    Email results:
+    <ul>{% for to, status in sent.results %}<li>{{ to }} — {{ status }}</li>{% endfor %}
+    {% for c in sent.skipped %}<li>{{ c }} — skipped (no email in sheet)</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <div class="stats">
+    <div class="stat"><small>Invoices</small><b>{{ summary|length }}</b></div>
+    <div class="stat"><small>Total billed</small><b>{{ grand_total or '—' }}</b></div>
+    <div class="stat"><small>Business</small><b style="font-size:1.15rem">{{ business }}</b></div>
+  </div>
+
+  <div class="split">
+    <div class="table-wrap">
+    <table class="list">
+      <thead><tr><th>Invoice</th><th>Client</th><th class="r">Items</th><th class="r">Total</th><th></th></tr></thead>
+      <tbody>
+      {% for r in summary %}
+        <tr>
+          <td><span class="chip">{{ r.number }}</span></td>
+          <td><b>{{ r.client }}</b><br><span class="muted small">{{ r.email or 'no email' }}</span></td>
+          <td class="r">{{ r.count }}</td><td class="r"><b>{{ r.total }}</b></td>
+          <td class="r nowrap">
+            <a href="{{ url_for('download_one', job_id=job_id, fname=r.file, inline=1) }}" target="_blank">View</a> ·
+            <a href="{{ url_for('download_one', job_id=job_id, fname=r.file) }}">PDF</a>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% if summary %}
+    <div class="preview">
+      <div class="bar"><span>Preview · {{ summary[0].file }}</span><a href="{{ url_for('download_one', job_id=job_id, fname=summary[0].file, inline=1) }}" target="_blank">Open</a></div>
+      <img src="{{ url_for('preview_png', job_id=job_id, fname=summary[0].file) }}" alt="Invoice preview" onerror="this.replaceWith(Object.assign(document.createElement('iframe'),{src:'{{ url_for('download_one', job_id=job_id, fname=summary[0].file, inline=1) }}'}))">
+    </div>
+    {% endif %}
+  </div>
+  <p class="muted small" style="margin-top:16px">Files are kept in memory for 30 minutes and never stored on disk.
+    <a href="{{ url_for('index') }}">Create another batch →</a></p>
+</section>
+{% endblock %}
