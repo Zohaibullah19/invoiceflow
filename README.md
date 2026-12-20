@@ -36,7 +36,7 @@ Generated invoice ([sample PDF](docs/sample-invoice.pdf)):
 
 <img src="docs/invoice-pdf.png" width="520" alt="Sample invoice">
 
-Demo video: [docs/invoiceflow-demo.mp4](docs/invoiceflow-demo.mp4)
+Demo video: [docs/invoiceflow-demo-v2.mp4](docs/invoiceflow-demo-v2.mp4)
 
 ### Deploy free on Render
 This repo includes `render.yaml`. On [Render](https://render.com) choose **New > Blueprint**, pick this repo, and it deploys on the free plan (the free instance sleeps when idle, so the first load can take about a minute).
